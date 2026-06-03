@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Local Community Event Portal</title>
+
+    <link rel="stylesheet" href="../CSS3/style.css">
+
+    <style>
+        #welcomeBanner {
+            background-color: blue;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#contact">Contact</a>
+        <a href="help.html" target="_blank">Help</a>
+    </nav>
+
+    <!-- Main -->
+
+    <main>
+
+        <section id="home">
+
+            <div id="welcomeBanner">
+
+                <h1>Local Community Event Portal</h1>
+
+                <p class="highlight">
+                    Welcome to the Community Event Portal
+                </p>
+
+                <p>
+                    <span style="color:red; font-weight:bold;">
+                        Special Offer: Free Registration Available
+                    </span>
+                </p>
+
+            </div>
+
+        </section>
+
+        <section id="events">
+
+            <h2>Community Event Gallery</h2>
+
+            <table>
+
+                <caption>
+                    Highlights from Previous Community Events
+                </caption>
+
+                <tr>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1511578314322-379afb476865"
+                            alt="Music Festival"
+                            title="Music Festival"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+                        <p>Music Festival</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30"
+                            alt="Food Carnival"
+                            title="Food Carnival"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+                        <p>Food Carnival</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205"
+                            alt="Sports Meet"
+                            title="Sports Meet"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+                        <p>Sports Meet</p>
+                    </td>
+
+                </tr>
+
+                <tr>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f"
+                            alt="Workshop"
+                            title="Workshop"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+                        <p>Workshop</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678"
+                            alt="Cultural Event"
+                            title="Cultural Event"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+                        <p>Cultural Event</p>
+                    </td>
+
+                    <td>
+                        <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac"
+                            alt="Awareness Program"
+                            title="Awareness Program"
+                            class="eventImage"
+                            ondblclick="enlargeImage(this)">
+                        <p>Awareness Program</p>
+                    </td>
+
+                </tr>
+
+            </table>
+
+        </section>
+
+        <section id="registration">
+
+            <h2>Event Registration</h2>
+
+            <form id="registrationForm">
+
+                <label>Name</label>
+                <input type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                    autofocus>
+
+                <label>Email</label>
+                <input type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required>
+
+                <label>Phone Number</label>
+                <input type="text"
+                    id="phone"
+                    placeholder="Enter phone number"
+                    onblur="validatePhone()">
+
+                <label>Event Date</label>
+                <input type="date" required>
+
+                <label>Event Type</label>
+
+                <select id="eventType" onchange="displayFee()">
+
+                    <option value="">Select Event</option>
+                    <option value="Music">Music Event</option>
+                    <option value="Sports">Sports Event</option>
+                    <option value="Workshop">Workshop</option>
+
+                </select>
+
+                <p id="feeDisplay"></p>
+
+                <label>Feedback</label>
+
+                <textarea id="feedback"
+                    rows="4"
+                    placeholder="Enter your feedback"
+                    onkeyup="countCharacters()"></textarea>
+
+                <p>
+                    Characters Entered :
+                    <span id="charCount">0</span>
+                </p>
+
+                <button type="submit" onclick="showConfirmation()">
+                    Register
+                </button>
+
+                <output id="outputMessage"></output>
+
+            </form>
+
+        </section>
+
+        <section id="videoSection">
+
+            <h2>Community Event Video</h2>
+
+            <video width="600"
+                controls
+                oncanplay="videoReady()">
+
+                <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
+        type="video/mp4">
+
+            </video>
+
+            <p id="videoMessage"></p>
+
+        </section>
+
+        <section id="preferences">
+
+            <h2>User Preferences</h2>
+
+            <button onclick="savePreference()">
+                Save Preference
+            </button>
+
+            <button onclick="clearPreferences()">
+                Clear Preferences
+            </button>
+
+        </section>
+
+        <section id="location">
+
+            <h2>Find Nearby Events</h2>
+
+            <button onclick="findNearbyEvents()">
+                Find Nearby Events
+            </button>
+
+            <p id="locationResult"></p>
+
+        </section>
+
+        <section id="contact">
+
+            <h2>Contact</h2>
+
+            <p>communityevents@gmail.com</p>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+
+    <footer>
+        <p>&copy; 2026 Local Community Event Portal</p>
+    </footer>
+
+    <script src="../JavaScript/main.js"></script>
+
+</body>
+
+</html>
